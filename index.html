@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Babbyyyyy 💜</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+overflow:hidden;
+background:#fff8fc;
+color:#333;
+}
+#bg{
+position:fixed;
+inset:-20%;
+background:
+radial-gradient(circle at 30% 30%, rgba(210,140,255,.35), transparent 30%),
+radial-gradient(circle at 70% 60%, rgba(255,180,230,.35), transparent 35%);
+animation: drift 12s ease-in-out infinite alternate;
+z-index:-2;
+}
+@keyframes drift{
+from{transform:translate(-3%,0) scale(1)}
+to{transform:translate(3%,-2%) scale(1.15)}
+}
+
+.page{
+position:absolute;
+inset:0;
+display:none;
+justify-content:center;
+align-items:center;
+padding:20px;
+text-align:center;
+}
+.active{display:flex;animation:fade .6s}
+@keyframes fade{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
+
+.card{
+background:rgba(255,255,255,.88);
+backdrop-filter:blur(12px);
+border-radius:30px;
+padding:28px;
+max-width:430px;
+width:100%;
+box-shadow:0 12px 40px rgba(0,0,0,.08);
+}
+
+h1,h2{color:#8d55ff}
+button{
+border:none;
+padding:14px 20px;
+margin:7px;
+border-radius:999px;
+color:white;
+font-size:16px;
+background:linear-gradient(135deg,#b56cff,#ff9ad8);
+}
+button:active{transform:scale(.97)}
+
+.petal{
+position:fixed;
+top:-30px;
+pointer-events:none;
+animation-name:fall;
+animation-timing-function:linear;
+animation-iteration-count:infinite;
+}
+@keyframes fall{
+to{
+transform:translateY(115vh) rotate(360deg);
+}
+}
+
+.bar{
+height:20px;
+background:#eee;
+border-radius:999px;
+overflow:hidden;
+margin-top:12px;
+}
+.fill{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#b56cff,#ff9ad8);
+transition:width 1.8s;
+}
+
+#warning{
+font-size:2rem;
+color:#ff4f8b;
+font-weight:bold;
+animation:pulse 1s infinite;
+}
+@keyframes pulse{
+50%{transform:scale(1.08)}
+}
+
+.finale{
+background:linear-gradient(135deg,#b56cff,#ff9ad8);
+color:white;
+flex-direction:column;
+}
+.finale h1{color:white}
+
+#typewriter{
+font-size:2.1rem;
+font-weight:700;
+max-width:700px;
+padding:0 20px;
+}
+
+.secret{
+position:fixed;
+right:12px;
+bottom:12px;
+font-size:22px;
+opacity:.6;
+cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div id="bg"></div>
+
+<div class="page active" id="p1">
+<div class="card">
+<h1>Do you know how much I love you, Babbyyyyy? 💜</h1>
+<button onclick="show('p2')">Yes 😌</button>
+<button onclick="show('p2')">No 🤨</button>
+</div>
+</div>
+
+<div class="page" id="p2">
+<div class="card">
+<h2>Calculating...</h2>
+<p>12% ... 47% ... 82% ...</p>
+<p><b>ERROR:</b> Love exceeds measurable limits.</p>
+<button onclick="show('p3')">Continue</button>
+</div>
+</div>
+
+<div class="page" id="p3">
+<div class="card">
+<h2>What is my favorite thing about you?</h2>
+<button onclick="show('wrong')">Your smile</button>
+<button onclick="show('wrong')">Your laugh</button>
+<button onclick="show('wrong')">Your eyes</button>
+<button onclick="show('wrong')">Your personality</button>
+</div>
+</div>
+
+<div class="page" id="wrong">
+<div class="card">
+<h2>❌ WRONG!</h2>
+<p>Did you really think I could choose just one?</p>
+<p><b>Everything about you is my favorite. 💜</b></p>
+<button onclick="show('love1');startBar()">Measure My Love</button>
+</div>
+</div>
+
+<div class="page" id="love1">
+<div class="card">
+<h2>🌍 Earth</h2>
+<div class="bar"><div class="fill" id="fill"></div></div>
+<p id="scaleText">Measuring...</p>
+<button onclick="nextScale()">Next</button>
+</div>
+</div>
+
+<div class="page" id="finalcalc">
+<div class="card">
+<div id="warning">WARNING</div>
+<p>Love level exceeds safe limits.</p>
+<p>Scale destroyed.</p>
+<button onclick="showFinale()">Reveal Final Result</button>
+</div>
+</div>
+
+<div class="page finale" id="finale">
+<div id="typewriter"></div>
+<p style="max-width:550px;padding:0 20px">
+Thank you for being my favorite person, my favorite notification,
+my favorite voice, my favorite smile, and my favorite everything.
+<br><br>
+Forever isn't long enough with you. ❤️
+</p>
+</div>
+
+<div class="secret" onclick="secret()">🌸</div>
+
+<script>
+const scales=[
+["🌍 Earth","Love exceeds Earth."],
+["☀️ Sun","Love exceeds Sun."],
+["🌌 Galaxy","Not even close."],
+["❤️ Babbyyyyy ❤️","You break the scale."]
+];
+let idx=0;
+
+function show(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+
+function startBar(){
+idx=0;
+updateScale();
+}
+
+function updateScale(){
+document.querySelector("#love1 h2").innerHTML=scales[idx][0];
+document.getElementById("scaleText").innerText="Measuring...";
+let f=document.getElementById("fill");
+f.style.width="0%";
+setTimeout(()=>{
+f.style.width="100%";
+setTimeout(()=>{
+document.getElementById("scaleText").innerText=scales[idx][1];
+},1400);
+},50);
+}
+
+function nextScale(){
+idx++;
+if(idx>=scales.length){
+show("finalcalc");
+return;
+}
+updateScale();
+}
+
+function showFinale(){
+show("finale");
+const text="I LOVEEEEEEEE YOUUUUUUUUUUU 💜\nSOOOOOOOOOOO MUCHHHHHHH 💕\nMYYYYYYYYYYY BABYYYYYYYYYY 🌸";
+let i=0;
+let el=document.getElementById("typewriter");
+el.innerHTML="";
+const timer=setInterval(()=>{
+el.innerHTML+=text[i]=="\n"?"<br>":text[i];
+i++;
+if(i>=text.length) clearInterval(timer);
+},45);
+
+for(let k=0;k<40;k++){
+let h=document.createElement("div");
+h.innerHTML=Math.random()>.5?"💜":"💕";
+h.style.position="fixed";
+h.style.left=Math.random()*100+"vw";
+h.style.top="-20px";
+h.style.fontSize=(18+Math.random()*18)+"px";
+h.style.pointerEvents="none";
+h.style.animation="fall "+(4+Math.random()*5)+"s linear forwards";
+document.body.appendChild(h);
+}
+}
+
+function secret(){
+alert("🏆 Secret Unlocked\n\nReward: One extra I love you.\n\nI love you. 💜");
+}
+
+for(let i=0;i<30;i++){
+let p=document.createElement("div");
+p.className="petal";
+p.innerHTML=Math.random()>.5?"🌸":"💮";
+p.style.left=Math.random()*100+"vw";
+p.style.fontSize=(12+Math.random()*16)+"px";
+p.style.animationDuration=(8+Math.random()*10)+"s";
+document.body.appendChild(p);
+}
+</script>
+</body>
+</html>
